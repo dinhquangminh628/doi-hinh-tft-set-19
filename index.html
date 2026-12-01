@@ -241,11 +241,13 @@ var TIER_RANK = { S: 0, A: 1, B: 2, C: 3, D: 4 };
 function tierRank(tier){
   return (tier && TIER_RANK.hasOwnProperty(tier)) ? TIER_RANK[tier] : 99;
 }
+/* Chi hien badge cho tier S va A. Doi tut xuong B tro xuong thi KHONG hien badge
+   (doi van o lai trang, xep duoi cac doi S/A) — khi len lai S/A thi badge hien lai. */
 function tierBadge(tier){
-  if (tier && TIER_RANK.hasOwnProperty(tier)){
+  if (tier === 'S' || tier === 'A'){
     return '<span class="tier-badge tier-' + tier.toLowerCase() + '" title="Tier ' + tier + ' trên coachingtft.vn" aria-label="Tier ' + tier + '">' + tier + '</span>';
   }
-  return '<span class="tier-badge tier-none" title="Chưa rõ tier" aria-label="Chưa rõ tier">?</span>';
+  return '';
 }
 var CATEGORIES = [
   {
@@ -384,7 +386,7 @@ function renderCompList(){
 function openDetail(comp){
   state.comp = comp;
   document.getElementById('detailTitle').textContent = comp.name;
-  document.getElementById('detailSub').textContent = state.cat ? state.cat.name + (comp.tier ? ' · Tier ' + comp.tier : '') : '';
+  document.getElementById('detailSub').textContent = state.cat ? state.cat.name + ((comp.tier === 'S' || comp.tier === 'A') ? ' · Tier ' + comp.tier : '') : '';
   var img = document.getElementById('boardImg');
   if (comp.image){
     img.src = comp.image;
