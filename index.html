@@ -188,13 +188,6 @@
       <div class="comp-list" id="compList"></div>
       <div class="empty" id="listEmpty" hidden>
         <p class="big">Chưa có đội hình nào trong lựa chọn này</p>
-        <p>Đây mới là khung trang. Anh cứ gửi tên đội hình + thuộc lựa chọn nào + mã đội (và hình bàn cờ nếu có), em sẽ thêm vào đây — không cần sửa lại khung.</p>
-        <div class="actions">
-          <button class="btn btn-gold" id="previewDetailBtn" type="button">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
-            Xem thử khung chi tiết đội hình
-          </button>
-        </div>
       </div>
     </div>
   </section>
@@ -212,10 +205,6 @@
     <div class="panel-body">
       <div class="board-wrap">
         <img class="board-img" id="boardImg" alt="Hình bàn cờ đội hình" hidden>
-        <div class="board-placeholder" id="boardPlaceholder">
-          <div class="hex-board" id="hexBoard" aria-hidden="true"></div>
-          <p class="board-note"><b>Hình bàn cờ sẽ hiện ở đây</b> — vị trí đặt tướng của đội hình, như ảnh mẫu từ coachingtft.vn. Hình từng đội hình sẽ được thêm sau.</p>
-        </div>
       </div>
 
       <div class="code-box">
@@ -227,7 +216,6 @@
             <span id="copyLabel">Copy mã đội</span>
           </button>
         </div>
-        <p class="hint" id="codeHint">Mã đội có dạng như ví dụ anh đưa: <code>023f442d4003f33ed414419420000000TFTSet19</code> — lấy từ trang coachingtft hoặc ngay trong game.</p>
       </div>
     </div>
   </section>
@@ -243,7 +231,7 @@
 /* ============================================================
    DỮ LIỆU ĐỘI HÌNH — thêm đội hình mới bằng cách thêm 1 dòng
    vào mảng comps của đúng lựa chọn. Ví dụ:
-   { name: "Tên đội hình", tier: "S", image: "assets/ten-doi-hinh.jpg", code: "023f...TFTSet19" }
+   { name: "Tên đội hình", tier: "S", image: "assets/ten-doi-hinh.jpg", code: "<mã đội>" }
    Chưa có hình thì để image: "" — trang sẽ hiện khung bàn cờ trống.
    Tier lấy từ coachingtft.vn (trang /doi-hinh, bản rút gọn),
    cập nhật mỗi sáng — xem TIER_UPDATED bên dưới.
@@ -307,8 +295,6 @@ var CATEGORIES = [
   }
 ];
 
-/* Mã ví dụ anh đưa — chỉ dùng để xem thử khung chi tiết, không phải đội hình thật */
-var DEMO = { name: "Tên đội hình (xem thử khung)", code: "023f442d4003f33ed414419420000000TFTSet19", image: "", demo: true };
 
 var state = { cat: null, comp: null };
 
@@ -384,23 +370,19 @@ function renderCompList(){
 function openDetail(comp){
   state.comp = comp;
   document.getElementById('detailTitle').textContent = comp.name;
-  document.getElementById('detailSub').textContent = state.cat ? state.cat.name + (comp.tier ? ' · Tier ' + comp.tier : '') + (comp.demo ? ' · bản xem thử khung' : '') : '';
+  document.getElementById('detailSub').textContent = state.cat ? state.cat.name + (comp.tier ? ' · Tier ' + comp.tier : '') : '';
   var img = document.getElementById('boardImg');
-  var ph = document.getElementById('boardPlaceholder');
   if (comp.image){
     img.src = comp.image;
     img.hidden = false;
-    ph.hidden = true;
   } else {
     img.hidden = true;
     img.removeAttribute('src');
-    ph.hidden = false;
   }
   document.getElementById('codeValue').textContent = comp.code || '— Chưa có mã đội —';
-  document.getElementById('codeHint').style.display = comp.demo ? '' : 'none';
   var copyBtn = document.getElementById('copyBtn');
   copyBtn.classList.remove('copied');
-  document.getElementById('copyLabel').textContent = comp.demo ? 'Copy mã ví dụ (xem thử)' : 'Copy mã đội';
+  document.getElementById('copyLabel').textContent = 'Copy mã đội';
   detailPanel.hidden = false;
   detailPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
@@ -432,14 +414,13 @@ document.getElementById('copyBtn').addEventListener('click', function(){
     return;
   }
   var btn = this;
-  var isDemo = state.comp && state.comp.demo;
   function done(){
     btn.classList.add('copied');
     document.getElementById('copyLabel').textContent = 'Đã copy!';
-    showToast(isDemo ? 'Đã copy mã ví dụ của khung xem thử.' : 'Đã copy mã đội — dán vào game thôi!');
+    showToast('Đã copy mã đội — dán vào game thôi!');
     setTimeout(function(){
       btn.classList.remove('copied');
-      document.getElementById('copyLabel').textContent = isDemo ? 'Copy mã ví dụ (xem thử)' : 'Copy mã đội';
+      document.getElementById('copyLabel').textContent = 'Copy mã đội';
     }, 2600);
   }
   if (navigator.clipboard && navigator.clipboard.writeText){
@@ -464,24 +445,7 @@ document.getElementById('backToList').addEventListener('click', function(){
   listPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
 });
 
-document.getElementById('previewDetailBtn').addEventListener('click', function(){
-  openDetail(DEMO);
-});
 
-/* Bàn cờ trống: 4 hàng x 7 ô lục giác */
-(function buildHexBoard(){
-  var board = document.getElementById('hexBoard');
-  for (var r = 0; r < 4; r++){
-    var row = document.createElement('div');
-    row.className = 'hex-row' + (r % 2 === 1 ? ' offset' : '');
-    for (var c = 0; c < 7; c++){
-      var hex = document.createElement('div');
-      hex.className = 'hex';
-      row.appendChild(hex);
-    }
-    board.appendChild(row);
-  }
-})();
 
 renderCategories();
 </script>
