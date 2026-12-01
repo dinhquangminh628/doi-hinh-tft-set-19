@@ -158,6 +158,18 @@
   .add-note li{margin:2px 0}
   .add-note li b{color:var(--text)}
 
+
+  /* Tin tức — chỉ giữ ngày mới nhất */
+  .news{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px}
+  .news[hidden]{display:none}
+  .news h2{margin:0 0 4px;font-size:18px;font-weight:800;letter-spacing:-.01em}
+  .news-date{margin:0 0 10px;color:var(--gold-strong);font-size:13px;font-weight:700}
+  @media (prefers-color-scheme: light){.news-date{color:#7a5f22}}
+  .news-list{margin:0;padding-left:18px}
+  .news-item{margin:6px 0;font-size:14px;line-height:1.5}
+  .news-item::marker{color:var(--gold-strong)}
+  .news-empty{margin:0;color:var(--muted);font-size:14px}
+
   footer{margin-top:26px;color:var(--muted2);font-size:12.5px;text-align:center}
 
   .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,80px);opacity:0;visibility:hidden;pointer-events:none;background:#14281c;color:#d9fbe4;border:1px solid #2c5c3e;padding:12px 20px;border-radius:999px;font-weight:700;font-size:14px;box-shadow:0 12px 32px rgba(0,0,0,.4);transition:transform .25s ease,opacity .25s ease,visibility .25s;z-index:50;display:flex;align-items:center;gap:8px;max-width:calc(100vw - 32px);text-align:center}
@@ -173,6 +185,14 @@
   </div>
 
   <div class="cat-grid" id="catGrid" role="list"></div>
+
+  <!-- Tin tức cập nhật — chỉ giữ ngày mới nhất có thay đổi -->
+  <section class="news" id="newsSection" aria-live="polite">
+    <h2>Tin tức</h2>
+    <p class="news-date" id="newsDate" hidden></p>
+    <ul class="news-list" id="newsList"></ul>
+    <p class="news-empty" id="newsEmpty">Chưa có cập nhật nào.</p>
+  </section>
 
   <!-- Danh sách đội hình -->
   <section class="panel" id="listPanel" hidden style="margin-top:18px" aria-live="polite">
@@ -249,6 +269,19 @@ function tierBadge(tier){
   }
   return '';
 }
+/* ============================================================
+   TIN TỨC — chỉ giữ cập nhật của NGÀY MỚI NHẤT (Dinh chốt 02/12/2026).
+   Cron 6h THAY TOÀN BỘ khối BEGIN/END NEWS này khi có thay đổi
+   trong ngày mới (ngày + danh sách thay đổi trong ngày đó).
+   Ngày không có thay đổi thì cron KHÔNG đụng tới khối này
+   (giữ nguyên nội dung ngày gần nhất có thay đổi).
+   Chưa từng có cập nhật nào thì để items: [] — trang hiện
+   "Chưa có cập nhật nào."
+   ============================================================ */
+/* BEGIN NEWS */
+var NEWS = { date: "", items: [] };
+/* END NEWS */
+
 var CATEGORIES = [
   {
     id: "xa-thu-vat-ly",
@@ -321,6 +354,30 @@ var compList = document.getElementById('compList');
 var listEmpty = document.getElementById('listEmpty');
 var toast = document.getElementById('toast');
 var toastTimer = null;
+var newsSection = document.getElementById('newsSection');
+
+function renderNews(){
+  var dateEl = document.getElementById('newsDate');
+  var listEl = document.getElementById('newsList');
+  var emptyEl = document.getElementById('newsEmpty');
+  var items = (NEWS && NEWS.items) ? NEWS.items : [];
+  if (!items.length){
+    dateEl.hidden = true;
+    listEl.innerHTML = '';
+    emptyEl.hidden = false;
+    return;
+  }
+  dateEl.hidden = false;
+  dateEl.textContent = NEWS.date;
+  emptyEl.hidden = true;
+  listEl.innerHTML = '';
+  items.forEach(function(text){
+    var li = document.createElement('li');
+    li.className = 'news-item';
+    li.textContent = text;
+    listEl.appendChild(li);
+  });
+}
 
 function renderCategories(){
   catGrid.innerHTML = '';
@@ -346,6 +403,7 @@ function renderCategories(){
 function selectCategory(cat){
   state.cat = cat;
   state.comp = null;
+  newsSection.hidden = true;
   renderCategories();
   document.getElementById('listTitle').textContent = cat.name;
   document.getElementById('listSub').textContent = cat.comps.length ? cat.comps.length + ' đội hình' : 'đang chờ thêm đội hình';
@@ -385,6 +443,7 @@ function renderCompList(){
 
 function openDetail(comp){
   state.comp = comp;
+  newsSection.hidden = true;
   document.getElementById('detailTitle').textContent = comp.name;
   document.getElementById('detailSub').textContent = state.cat ? state.cat.name + ((comp.tier === 'S' || comp.tier === 'A') ? ' · Tier ' + comp.tier : '') : '';
   var img = document.getElementById('boardImg');
@@ -452,6 +511,7 @@ document.getElementById('backToCats').addEventListener('click', function(){
   listPanel.hidden = true;
   detailPanel.hidden = true;
   state.cat = null;
+  newsSection.hidden = false;
   renderCategories();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 });
@@ -464,6 +524,7 @@ document.getElementById('backToList').addEventListener('click', function(){
 
 
 renderCategories();
+renderNews();
 </script>
 </body>
 </html>
