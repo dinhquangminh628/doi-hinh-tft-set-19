@@ -171,19 +171,6 @@
   <div class="eyebrow">
     <span class="badge-set"><span class="badge-live"></span> TFT · Set 19</span>
   </div>
-  <h1>Đội hình theo đồ</h1>
-  <p class="lead">Đang có đồ gì thì chọn hướng đó — <strong>xạ thủ vật lý, thuật sư vật lý, thuật sư phép</strong> hoặc <strong>sát thủ</strong> — rồi bấm vào đội hình để xem bàn cờ và copy mã đội dán vào game.</p>
-
-  <div class="steps" aria-label="Các bước">
-    <div class="step active" id="step1"><span class="step-num">1</span><p><b>Chọn hướng đồ</b><span>4 lựa chọn bên dưới</span></p></div>
-    <div class="step" id="step2"><span class="step-num">2</span><p><b>Chọn đội hình</b><span>Tên đội hình thuộc hướng đó</span></p></div>
-    <div class="step" id="step3"><span class="step-num">3</span><p><b>Copy mã đội</b><span>Dán vào game là xong</span></p></div>
-  </div>
-
-  <div class="section-head">
-    <h2>1 — Anh đang có đồ gì?</h2>
-    <p>Bấm vào 1 trong 4 lựa chọn</p>
-  </div>
 
   <div class="cat-grid" id="catGrid" role="list"></div>
 
@@ -199,7 +186,6 @@
     </div>
     <div class="panel-body">
       <div class="comp-list" id="compList"></div>
-      <p class="tier-updated" id="tierUpdated" hidden>Tier lấy từ <a href="https://coachingtft.vn/doi-hinh" target="_blank" rel="noopener">coachingtft.vn</a> · Cập nhật tier: <span id="tierUpdatedDate"></span> · Danh sách đã xếp theo tier, S đứng trước.</p>
       <div class="empty" id="listEmpty" hidden>
         <p class="big">Chưa có đội hình nào trong lựa chọn này</p>
         <p>Đây mới là khung trang. Anh cứ gửi tên đội hình + thuộc lựa chọn nào + mã đội (và hình bàn cờ nếu có), em sẽ thêm vào đây — không cần sửa lại khung.</p>
@@ -246,23 +232,6 @@
     </div>
   </section>
 
-  <div class="add-note">
-    <div class="n-icon">
-      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
-    </div>
-    <div>
-      <h3>Thêm đội hình sau — chỉ cần gửi 4 thứ</h3>
-      <p>Khung đã xong. Khi nào anh chốt đội hình, gửi cho em:</p>
-      <ol>
-        <li><b>Tên đội hình</b> (ví dụ: Ahri Biến Đạo)</li>
-        <li><b>Thuộc lựa chọn nào</b> — 1, 2, 3 hay 4</li>
-        <li><b>Mã đội</b> để nút Copy copy đúng mã đó</li>
-        <li><b>Hình bàn cờ</b> (gửi ảnh, hoặc em lấy từ coachingtft.vn)</li>
-      </ol>
-    </div>
-  </div>
-
-  <footer>Trang tra nhanh khi chơi — mở ở màn hình thứ 2, chọn hướng đồ → chọn đội hình → copy mã đội.</footer>
 </div>
 
 <div class="toast" id="toast" role="status">
@@ -295,7 +264,6 @@ var CATEGORIES = [
     id: "xa-thu-vat-ly",
     num: 1,
     name: "Xạ thủ vật lý",
-    desc: "Ra đồ AD tầm xa — carry đứng sau bắn: Cung, Kiếm BF, Găng tay, tốc đánh.",
     accent: "#fbbf24",
     icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4"/></svg>',
     comps: []
@@ -304,7 +272,6 @@ var CATEGORIES = [
     id: "thuat-su-vat-ly",
     num: 2,
     name: "Thuật sư vật lý",
-    desc: "Ra đồ AD cho tướng dùng kỹ năng vật lý — sát thương theo đòn đánh và chiêu thức AD.",
     accent: "#fb923c",
     icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 12.5L3 21l-1 2 2-1 8.5-11.5"/><path d="M13 4l7 7-3.5 1L13 8.5 13 4Z"/><path d="M16 3l5 5"/></svg>',
     comps: [
@@ -316,7 +283,6 @@ var CATEGORIES = [
     id: "thuat-su-phep",
     num: 3,
     name: "Thuật sư phép",
-    desc: "Ra đồ AP — carry phép: Gậy quá khổ, Nước mắt, Găng phép, hồi năng lượng.",
     accent: "#38bdf8",
     icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4V2M15 10V8M11.5 5.5h-2M20.5 5.5h-2M17.5 3L19 1.5M17.5 8L19 9.5"/><path d="M5 21l7.5-12.5a2.1 2.1 0 0 1 3.5 2.2L9 21H5Z"/></svg>',
     comps: []
@@ -325,7 +291,6 @@ var CATEGORIES = [
     id: "sat-thu",
     num: 4,
     name: "Sát thủ",
-    desc: "Ra đồ ám sát — chí mạng, tốc đánh, nhảy hàng sau hạ carry đối thủ.",
     accent: "#fb7185",
     icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.2 5.3L20 9l-4.2 4 1 5.8L12 16l-4.8 2.8 1-5.8L4 9l5.8-.7L12 3Z"/></svg>',
     comps: []
@@ -345,12 +310,6 @@ var listEmpty = document.getElementById('listEmpty');
 var toast = document.getElementById('toast');
 var toastTimer = null;
 
-function setStep(n){
-  for (var i = 1; i <= 3; i++){
-    document.getElementById('step' + i).classList.toggle('active', i === n);
-  }
-}
-
 function renderCategories(){
   catGrid.innerHTML = '';
   CATEGORIES.forEach(function(cat){
@@ -363,9 +322,7 @@ function renderCategories(){
     btn.innerHTML =
       '<span class="cat-icon">' + cat.icon + '</span>' +
       '<span class="cat-body">' +
-        '<span class="cat-top"><span class="cat-num">Lựa chọn ' + cat.num + '</span></span>' +
         '<h3>' + cat.name + '</h3>' +
-        '<p>' + cat.desc + '</p>' +
         '<span class="cat-foot"><span class="count' + (cat.comps.length ? ' has' : '') + '">' + countText + '</span>' +
         '<span class="go">Xem đội hình <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span></span>' +
       '</span>';
@@ -379,11 +336,10 @@ function selectCategory(cat){
   state.comp = null;
   renderCategories();
   document.getElementById('listTitle').textContent = cat.name;
-  document.getElementById('listSub').textContent = 'Lựa chọn ' + cat.num + ' · ' + (cat.comps.length ? cat.comps.length + ' đội hình' : 'đang chờ thêm đội hình');
+  document.getElementById('listSub').textContent = cat.comps.length ? cat.comps.length + ' đội hình' : 'đang chờ thêm đội hình';
   renderCompList();
   detailPanel.hidden = true;
   listPanel.hidden = false;
-  setStep(2);
   listPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
@@ -406,7 +362,7 @@ function renderCompList(){
     var thumb = comp.image
       ? '<span class="thumb"><img src="' + comp.image + '" alt=""></span>'
       : '<span class="thumb"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3Z"/></svg></span>';
-    btn.innerHTML = thumb + '<span class="comp-main"><b>' + comp.name + '</b><span>Bấm để xem bàn cờ &amp; copy mã đội</span></span>' +
+    btn.innerHTML = thumb + '<span class="comp-main"><b>' + comp.name + '</b></span>' +
       tierBadge(comp.tier) +
       '<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>';
     btn.addEventListener('click', function(){ openDetail(comp); });
@@ -435,7 +391,6 @@ function openDetail(comp){
   copyBtn.classList.remove('copied');
   document.getElementById('copyLabel').textContent = comp.demo ? 'Copy mã ví dụ (xem thử)' : 'Copy mã đội';
   detailPanel.hidden = false;
-  setStep(3);
   detailPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
@@ -490,13 +445,11 @@ document.getElementById('backToCats').addEventListener('click', function(){
   detailPanel.hidden = true;
   state.cat = null;
   renderCategories();
-  setStep(1);
   window.scrollTo({ top: 0, behavior: 'smooth' });
 });
 
 document.getElementById('backToList').addEventListener('click', function(){
   detailPanel.hidden = true;
-  setStep(2);
   listPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
 });
 
