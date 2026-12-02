@@ -180,17 +180,17 @@
   .toast.show{transform:translate(-50%,0);opacity:1;visibility:visible}
   @media (prefers-reduced-motion: reduce){.toast{transition:none} html{scroll-behavior:auto}}
 
-  /* Thanh tim kiem Do chuan — pill noi duoi cung (Kieu A) */
-  body{padding-bottom:150px}
-  .champ-dock{position:fixed;right:12px;bottom:12px;z-index:60;width:min(420px,calc(100% - 24px));display:flex;flex-direction:column;gap:8px}
+  /* Tim kiem Do chuan — dock goc tren phai (PC), xuong duoi (mobile) */
+  .champ-dock{position:fixed;right:12px;top:12px;z-index:60;width:min(420px,calc(100% - 24px));display:flex;flex-direction:column;gap:8px}
   .champ-field{position:relative}
-  .champ-search{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;box-shadow:var(--shadow);padding:8px 8px 8px 14px}
+  .champ-search{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--gold);border-radius:999px;box-shadow:var(--shadow);padding:8px 8px 8px 14px}
+  .champ-search:focus-within{border-color:var(--gold-strong);box-shadow:0 0 0 3px rgba(200,170,110,.35),var(--shadow)}
   .champ-search>svg{flex:0 0 auto;color:var(--muted)}
   .champ-search input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--text);font:inherit;font-size:15px}
   .champ-search input::placeholder{color:var(--muted2)}
   .champ-clear{flex:0 0 auto;display:none;align-items:center;justify-content:center;width:32px;height:32px;min-height:0;border:0;border-radius:50%;background:transparent;color:var(--muted);font-size:18px;line-height:1;padding:0}
   .champ-clear.show{display:flex}
-  .champ-suggest{position:absolute;left:0;right:0;bottom:calc(100% + 8px);background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);max-height:320px;overflow-y:auto}
+  .champ-suggest{position:absolute;left:0;right:0;top:calc(100% + 8px);z-index:10;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);max-height:320px;overflow-y:auto}
   .champ-suggest[hidden]{display:none}
   .suggest-row{display:flex;align-items:center;gap:10px;width:100%;border:0;background:transparent;color:var(--text);padding:8px 12px;font-size:15px;text-align:left;min-height:0}
   .suggest-row:hover{background:var(--card2)}
@@ -198,6 +198,11 @@
   .suggest-row .s-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .suggest-row .s-name b{color:var(--gold-strong)}
   .suggest-empty{padding:12px 14px;color:var(--muted);font-size:14px}
+  @media (max-width:1099px){
+    body{padding-bottom:150px}
+    .champ-dock{top:auto;bottom:12px;left:50%;right:auto;transform:translateX(-50%)}
+    .champ-suggest{top:auto;bottom:calc(100% + 8px)}
+  }
 </style>
 </head>
 <body>
