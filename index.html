@@ -179,6 +179,25 @@
   .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,80px);opacity:0;visibility:hidden;pointer-events:none;background:#14281c;color:#d9fbe4;border:1px solid #2c5c3e;padding:12px 20px;border-radius:999px;font-weight:700;font-size:14px;box-shadow:0 12px 32px rgba(0,0,0,.4);transition:transform .25s ease,opacity .25s ease,visibility .25s;z-index:50;display:flex;align-items:center;gap:8px;max-width:calc(100vw - 32px);text-align:center}
   .toast.show{transform:translate(-50%,0);opacity:1;visibility:visible}
   @media (prefers-reduced-motion: reduce){.toast{transition:none} html{scroll-behavior:auto}}
+
+  /* Thanh tim kiem Do chuan — pill noi duoi cung (Kieu A) */
+  body{padding-bottom:112px}
+  .champ-dock{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:60;width:min(640px,calc(100% - 24px))}
+  .champ-search{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;box-shadow:var(--shadow);padding:8px 8px 8px 14px}
+  .champ-search>svg{flex:0 0 auto;color:var(--muted)}
+  .champ-search input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--text);font:inherit;font-size:15px}
+  .champ-search input::placeholder{color:var(--muted2)}
+  .champ-clear{flex:0 0 auto;display:none;align-items:center;justify-content:center;width:32px;height:32px;min-height:0;border:0;border-radius:50%;background:transparent;color:var(--muted);font-size:18px;line-height:1;padding:0}
+  .champ-clear.show{display:flex}
+  .champ-go{flex:0 0 auto;border:0;border-radius:999px;background:var(--btn);color:var(--btn-text);font-weight:700;font-size:14px;padding:0 18px;height:40px;min-height:0}
+  .champ-suggest{position:absolute;left:0;right:0;bottom:calc(100% + 8px);background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);max-height:320px;overflow-y:auto}
+  .champ-suggest[hidden]{display:none}
+  .suggest-row{display:flex;align-items:center;gap:10px;width:100%;border:0;background:transparent;color:var(--text);padding:8px 12px;font-size:15px;text-align:left;min-height:0}
+  .suggest-row:hover{background:var(--card2)}
+  .suggest-row img{width:32px;height:32px;border-radius:8px;object-fit:cover;flex:0 0 auto}
+  .suggest-row .s-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .suggest-row .s-name b{color:var(--gold-strong)}
+  .suggest-empty{padding:12px 14px;color:var(--muted);font-size:14px}
 </style>
 </head>
 <body>
@@ -249,6 +268,18 @@
 <div class="toast" id="toast" role="status">
   <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
   <span id="toastText">Đã copy mã đội — dán vào game thôi!</span>
+</div>
+
+
+<!-- Tim kiem Do chuan cho tuong — thanh pill noi duoi cung (Kieu A) -->
+<div class="champ-dock" id="champDock">
+  <div class="champ-suggest" id="champSuggest" hidden></div>
+  <div class="champ-search">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+    <input id="champInput" type="text" placeholder="Tìm đồ chuẩn theo tướng..." autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Tìm tướng Set 19">
+    <button class="champ-clear" id="champClear" type="button" aria-label="Xóa">×</button>
+    <button class="champ-go" id="champGo" type="button">Tìm</button>
+  </div>
 </div>
 
 <script>
@@ -553,6 +584,91 @@ document.getElementById('backToList').addEventListener('click', function(){
 });
 
 
+
+
+/* ---- Tim kiem Do chuan cho tuong (metatft, tab moi) ---- */
+var CHAMPS = [{"name":"Ahri","slug":"Ahri19","img":"https://coachingtft.vn/champions/set19/o/tft19_ahri.webp","aliases":[]},{"name":"Akali","slug":"AkaliKDA19","img":"https://coachingtft.vn/champions/set19/o/tft19_akali.webp","aliases":[]},{"name":"Alistar","slug":"Alistar19","img":"https://coachingtft.vn/champions/set19/o/tft19_alistar.webp","aliases":[]},{"name":"Alune","slug":"Alune19","img":"https://coachingtft.vn/champions/set19/o/tft19_alune.webp","aliases":[]},{"name":"Amumu","slug":"Amumu19","img":"https://coachingtft.vn/champions/set19/o/tft19_amumu.webp","aliases":[]},{"name":"Annie","slug":"Annie19","img":"https://coachingtft.vn/champions/set19/o/tft19_annie.webp","aliases":[]},{"name":"Aphelios","slug":"Aphelios19","img":"https://coachingtft.vn/champions/set19/o/tft19_aphelios.webp","aliases":[]},{"name":"Ashe","slug":"Ashe19","img":"https://coachingtft.vn/champions/set19/o/tft19_ashe.webp","aliases":[]},{"name":"Aurora","slug":"Aurora19","img":"https://coachingtft.vn/champions/set19/o/tft19_aurora.webp","aliases":[]},{"name":"Bard","slug":"Bard19","img":"https://coachingtft.vn/champions/set19/o/tft19_bard.webp","aliases":[]},{"name":"Baron Nashor","slug":"BaronNashor19","img":"https://coachingtft.vn/champions/set19/o/tft19_baronnashor.webp","aliases":[]},{"name":"Braum","slug":"Braum19","img":"https://coachingtft.vn/champions/set19/o/tft19_braum.webp","aliases":[]},{"name":"Briar","slug":"Briar19","img":"https://coachingtft.vn/champions/set19/o/tft19_briar.webp","aliases":[]},{"name":"Camille","slug":"Camille19","img":"https://coachingtft.vn/champions/set19/o/tft19_camille.webp","aliases":[]},{"name":"Dr. Mundo","slug":"DrMundo19","img":"https://coachingtft.vn/champions/set19/o/tft19_drmundo.webp","aliases":[]},{"name":"Draven","slug":"Draven19","img":"https://coachingtft.vn/champions/set19/o/tft19_draven.webp","aliases":[]},{"name":"Ekko","slug":"Ekko19","img":"https://coachingtft.vn/champions/set19/o/tft19_ekko.webp","aliases":[]},{"name":"Elise","slug":"Elise19","img":"https://coachingtft.vn/champions/set19/o/tft19_elise.webp","aliases":[]},{"name":"Evelynn","slug":"Evelynn19","img":"https://coachingtft.vn/champions/set19/o/tft19_evelynn.webp","aliases":[]},{"name":"Ezreal","slug":"Ezreal19","img":"https://coachingtft.vn/champions/set19/o/tft19_ezreal.webp","aliases":[]},{"name":"Galio","slug":"Galio19","img":"https://coachingtft.vn/champions/set19/o/tft19_galio.webp","aliases":[]},{"name":"Garen","slug":"Garen19","img":"https://coachingtft.vn/champions/set19/o/tft19_garen.webp","aliases":[]},{"name":"Gnar","slug":"Gnar19","img":"https://coachingtft.vn/champions/set19/o/tft19_gnar.webp","aliases":[]},{"name":"Gragas","slug":"Gragas19","img":"https://coachingtft.vn/champions/set19/o/tft19_gragas.webp","aliases":[]},{"name":"Graves","slug":"Graves19","img":"https://coachingtft.vn/champions/set19/o/tft19_graves.webp","aliases":[]},{"name":"Gwen","slug":"Gwen19","img":"https://coachingtft.vn/champions/set19/o/tft19_gwen.webp","aliases":[]},{"name":"Illaoi","slug":"Illaoi19","img":"https://coachingtft.vn/champions/set19/o/tft19_illaoi.webp","aliases":[]},{"name":"Janna","slug":"Janna19","img":"https://coachingtft.vn/champions/set19/o/tft19_janna.webp","aliases":[]},{"name":"Jax","slug":"Jax19","img":"https://coachingtft.vn/champions/set19/o/tft19_jax.webp","aliases":[]},{"name":"Jhin","slug":"Jhin19","img":"https://coachingtft.vn/champions/set19/o/tft19_jhin.webp","aliases":[]},{"name":"Jinx","slug":"Jinx19","img":"https://coachingtft.vn/champions/set19/o/tft19_jinx.webp","aliases":[]},{"name":"K'Sante","slug":"KSante19","img":"https://coachingtft.vn/champions/set19/o/tft19_ksante.webp","aliases":[]},{"name":"Kai'Sa","slug":"Kaisa19","img":"https://coachingtft.vn/champions/set19/o/tft19_kaisa.webp","aliases":[]},{"name":"Karthus","slug":"Karthus19","img":"https://coachingtft.vn/champions/set19/o/tft19_karthus.webp","aliases":[]},{"name":"Katarina","slug":"Katarina19","img":"https://coachingtft.vn/champions/set19/o/tft19_katarina.webp","aliases":[]},{"name":"Kayle","slug":"Kayle19","img":"https://coachingtft.vn/champions/set19/o/tft19_kayle.webp","aliases":[]},{"name":"Kayn","slug":"Kayn19","img":"https://coachingtft.vn/champions/set19/o/tft19_kayn.webp","aliases":[]},{"name":"Kennen","slug":"Kennen19","img":"https://coachingtft.vn/champions/set19/o/tft19_kennen.webp","aliases":[]},{"name":"Kobuko","slug":"Kobuko19","img":"https://coachingtft.vn/champions/set19/o/tft19_kobuko.webp","aliases":[]},{"name":"Lee Sin","slug":"LeeSin19","img":"https://coachingtft.vn/champions/set19/o/tft19_leesin.webp","aliases":[]},{"name":"Leona","slug":"Leona19","img":"https://coachingtft.vn/champions/set19/o/tft19_leona.webp","aliases":[]},{"name":"Lillia","slug":"Lillia19","img":"https://coachingtft.vn/champions/set19/o/tft19_lillia.webp","aliases":[]},{"name":"Locke","slug":"Locke19","img":"https://coachingtft.vn/champions/set19/o/tft19_locke.webp","aliases":[]},{"name":"Lucian","slug":"Lucian19","img":"https://coachingtft.vn/champions/set19/o/tft19_lucian.webp","aliases":[]},{"name":"Lulu","slug":"Lulu19","img":"https://coachingtft.vn/champions/set19/o/tft19_lulu.webp","aliases":[]},{"name":"Lux","slug":"Lux19","img":"https://coachingtft.vn/champions/set19/o/tft19_lux.webp","aliases":[]},{"name":"Malzahar","slug":"Malzahar19","img":"https://coachingtft.vn/champions/set19/o/tft19_malzahar.webp","aliases":[]},{"name":"Mel","slug":"Mel19","img":"https://coachingtft.vn/champions/set19/o/tft19_mel.webp","aliases":[]},{"name":"Miss Fortune","slug":"MissFortune19","img":"https://coachingtft.vn/champions/set19/o/tft19_missfortune.webp","aliases":[]},{"name":"Mordekaiser","slug":"Mordekaiser19","img":"https://coachingtft.vn/champions/set19/o/tft19_mordekaiser.webp","aliases":[]},{"name":"Nasus","slug":"Nasus19","img":"https://coachingtft.vn/champions/set19/o/tft19_nasus.webp","aliases":[]},{"name":"Neeko","slug":"Neeko19","img":"https://coachingtft.vn/champions/set19/o/tft19_neeko.webp","aliases":[]},{"name":"Nidalee","slug":"Nidalee19","img":"https://coachingtft.vn/champions/set19/o/tft19_nidalee.webp","aliases":[]},{"name":"Nunu & Willump","slug":"Nunu19","img":"https://coachingtft.vn/champions/set19/o/tft19_nunuwillump.webp","aliases":[]},{"name":"Olaf","slug":"Olaf19","img":"https://coachingtft.vn/champions/set19/o/tft19_olaf.webp","aliases":[]},{"name":"Pyke","slug":"Pyke19","img":"https://coachingtft.vn/champions/set19/o/tft19_pyke.webp","aliases":[]},{"name":"Qiyana","slug":"Qiyana19","img":"https://coachingtft.vn/champions/set19/o/tft19_qiyana.webp","aliases":[]},{"name":"Rakan","slug":"Rakan19","img":"https://coachingtft.vn/champions/set19/o/tft19_rakan.webp","aliases":[]},{"name":"Rell","slug":"Rell19","img":"https://coachingtft.vn/champions/set19/o/tft19_rell.webp","aliases":[]},{"name":"Renata Glasc","slug":"RenataGlasc19","img":"https://coachingtft.vn/champions/set19/o/tft19_renataglasc.webp","aliases":[]},{"name":"Renekton","slug":"Renekton19","img":"https://coachingtft.vn/champions/set19/o/tft19_renekton.webp","aliases":[]},{"name":"Samira","slug":"Samira19","img":"https://coachingtft.vn/champions/set19/o/tft19_samira.webp","aliases":[]},{"name":"Senna","slug":"Senna19","img":"https://coachingtft.vn/champions/set19/o/tft19_senna.webp","aliases":[]},{"name":"Seraphine","slug":"Seraphine19","img":"https://coachingtft.vn/champions/set19/o/tft19_seraphine.webp","aliases":[]},{"name":"Sett","slug":"Sett19","img":"https://coachingtft.vn/champions/set19/o/tft19_sett.webp","aliases":[]},{"name":"Shyvana","slug":"Shyvana19","img":"https://coachingtft.vn/champions/set19/o/tft19_shyvana.webp","aliases":[]},{"name":"Smeech","slug":"Smeech19","img":"https://coachingtft.vn/champions/set19/o/tft19_smeech.webp","aliases":[]},{"name":"Sona","slug":"Sona19","img":"https://coachingtft.vn/champions/set19/o/tft19_sona.webp","aliases":[]},{"name":"Swain","slug":"Swain19","img":"https://coachingtft.vn/champions/set19/o/tft19_swain.webp","aliases":[]},{"name":"Syndra","slug":"Syndra19","img":"https://coachingtft.vn/champions/set19/o/tft19_syndra.webp","aliases":[]},{"name":"Taliyah","slug":"Taliyah19","img":"https://coachingtft.vn/champions/set19/o/tft19_taliyah.webp","aliases":[]},{"name":"Taric","slug":"Taric19","img":"https://coachingtft.vn/champions/set19/o/tft19_taric.webp","aliases":[]},{"name":"Teemo","slug":"Teemo19","img":"https://coachingtft.vn/champions/set19/o/tft19_teemo.webp","aliases":[]},{"name":"Thresh","slug":"Thresh19","img":"https://coachingtft.vn/champions/set19/o/tft19_thresh.webp","aliases":[]},{"name":"Tibbers","slug":"Tibbers19","img":"https://coachingtft.vn/champions/set19/o/tft19_tibbers.webp","aliases":[]},{"name":"Tristana","slug":"Tristana19","img":"https://coachingtft.vn/champions/set19/o/tft19_tristana.webp","aliases":[]},{"name":"Twisted Fate","slug":"TwistedFate19","img":"https://coachingtft.vn/champions/set19/o/tft19_twistedfate.webp","aliases":[]},{"name":"Varus","slug":"Varus19","img":"https://coachingtft.vn/champions/set19/o/tft19_varus.webp","aliases":[]},{"name":"Vayne","slug":"Vayne19","img":"https://coachingtft.vn/champions/set19/o/tft19_vayne.webp","aliases":[]},{"name":"Vi","slug":"Vi19","img":"https://coachingtft.vn/champions/set19/o/tft19_vi.webp","aliases":[]},{"name":"Viego","slug":"Viego19","img":"https://coachingtft.vn/champions/set19/o/tft19_viego.webp","aliases":[]},{"name":"Vladimir","slug":"Vladimir19","img":"https://coachingtft.vn/champions/set19/o/tft19_vladimir.webp","aliases":[]},{"name":"Wukong","slug":"Wukong19","img":"https://coachingtft.vn/champions/set19/o/tft19_wukong.webp","aliases":["Ngộ Không"]},{"name":"Xayah","slug":"Xayah19","img":"https://coachingtft.vn/champions/set19/o/tft19_xayah.webp","aliases":[]},{"name":"Yasuo","slug":"Yasuo19","img":"https://coachingtft.vn/champions/set19/o/tft19_yasuo.webp","aliases":[]},{"name":"Yone","slug":"Yone19","img":"https://coachingtft.vn/champions/set19/o/tft19_yone.webp","aliases":[]},{"name":"Yorick","slug":"Yorick19","img":"https://coachingtft.vn/champions/set19/o/tft19_yorick.webp","aliases":[]},{"name":"Yunara","slug":"Yunara19","img":"https://coachingtft.vn/champions/set19/o/tft19_yunara.webp","aliases":[]},{"name":"Yuumi","slug":"Yuumi19","img":"https://coachingtft.vn/champions/set19/o/tft19_yuumi.webp","aliases":[]},{"name":"Zac","slug":"Zac19","img":"https://coachingtft.vn/champions/set19/o/tft19_zac.webp","aliases":[]},{"name":"Zeri","slug":"Zeri19","img":"https://coachingtft.vn/champions/set19/o/tft19_zeri.webp","aliases":[]},{"name":"Ziggs","slug":"Ziggs19","img":"https://coachingtft.vn/champions/set19/o/tft19_ziggs.webp","aliases":[]},{"name":"Zoe","slug":"Zoe19","img":"https://coachingtft.vn/champions/set19/o/tft19_zoe.webp","aliases":[]}];
+function normChamp(s){
+  return (s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase();
+}
+CHAMPS.forEach(function(c){ c._keys = [c.name].concat(c.aliases||[]).map(normChamp); });
+var champInput = document.getElementById('champInput');
+var champClear = document.getElementById('champClear');
+var champSuggest = document.getElementById('champSuggest');
+function champMatches(q){
+  q = normChamp(q.trim());
+  if(!q) return [];
+  return CHAMPS.filter(function(c){
+    return c._keys.some(function(k){ return k.indexOf(q) === 0; });
+  });
+}
+function escHtml(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function renderSuggest(list, q){
+  if(!list.length){
+    champSuggest.innerHTML = '<div class="suggest-empty">Không tìm thấy tướng Set 19.</div>';
+    champSuggest.hidden = false;
+    return;
+  }
+  var qn = normChamp(q.trim());
+  var qlen = q.trim().length;
+  var html = '';
+  list.slice(0,6).forEach(function(c){
+    var label;
+    if(normChamp(c.name).indexOf(qn) === 0){
+      label = '<b>' + escHtml(c.name.slice(0, qlen)) + '</b>' + escHtml(c.name.slice(qlen));
+    } else {
+      label = escHtml(c.name);
+    }
+    html += '<button type="button" class="suggest-row" data-slug="' + c.slug + '">'
+      + '<img src="' + c.img + '" alt="" loading="lazy" onerror="this.style.display=\'none\'">'
+      + '<span class="s-name">' + label + '</span></button>';
+  });
+  champSuggest.innerHTML = html;
+  champSuggest.hidden = false;
+}
+function openChamp(c){
+  window.open('https://metatft.com/units/' + c.slug, '_blank', 'noopener');
+}
+function findExact(q){
+  var qn = normChamp(q.trim());
+  if(!qn) return null;
+  var exact = CHAMPS.find(function(c){ return c._keys.indexOf(qn) !== -1; });
+  if(exact) return exact;
+  var pref = champMatches(q);
+  return pref.length === 1 ? pref[0] : null;
+}
+function goSearch(){
+  var v = champInput.value;
+  var c = findExact(v);
+  if(c){ champSuggest.hidden = true; openChamp(c); return; }
+  renderSuggest(champMatches(v), v);
+}
+champInput.addEventListener('input', function(){
+  var v = champInput.value;
+  champClear.classList.toggle('show', !!v);
+  if(!v.trim()){ champSuggest.hidden = true; champSuggest.innerHTML = ''; return; }
+  renderSuggest(champMatches(v), v);
+});
+champInput.addEventListener('keydown', function(e){
+  if(e.key === 'Enter'){ goSearch(); }
+});
+champClear.addEventListener('click', function(){
+  champInput.value = '';
+  champClear.classList.remove('show');
+  champSuggest.hidden = true; champSuggest.innerHTML = '';
+  champInput.focus();
+});
+document.getElementById('champGo').addEventListener('click', goSearch);
+champSuggest.addEventListener('click', function(e){
+  var row = e.target.closest('.suggest-row');
+  if(!row) return;
+  var c = CHAMPS.find(function(x){ return x.slug === row.getAttribute('data-slug'); });
+  if(c){ champSuggest.hidden = true; openChamp(c); }
+});
+document.addEventListener('click', function(e){
+  var dock = document.getElementById('champDock');
+  if(dock && !dock.contains(e.target)){ champSuggest.hidden = true; }
+});
 
 renderCategories();
 renderNews();
