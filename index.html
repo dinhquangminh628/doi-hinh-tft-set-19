@@ -181,7 +181,7 @@
   @media (prefers-reduced-motion: reduce){.toast{transition:none} html{scroll-behavior:auto}}
 
   /* Tim kiem Do chuan — dock goc tren phai (PC), xuong duoi (mobile) */
-  .champ-dock{position:fixed;right:12px;top:12px;z-index:60;width:min(420px,calc(100% - 24px));display:flex;flex-direction:column;gap:8px}
+  .champ-dock{position:fixed;right:12px;top:12px;z-index:60;width:min(320px,calc(100% - 24px));display:flex;flex-direction:column;gap:8px}
   .champ-field{position:relative}
   .champ-search{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--gold);border-radius:999px;box-shadow:var(--shadow);padding:8px 8px 8px 14px}
   .champ-search:focus-within{border-color:var(--gold-strong);box-shadow:0 0 0 3px rgba(200,170,110,.35),var(--shadow)}
@@ -200,7 +200,7 @@
   .suggest-empty{padding:12px 14px;color:var(--muted);font-size:14px}
   @media (max-width:1099px){
     body{padding-bottom:150px}
-    .champ-dock{top:auto;bottom:12px;left:50%;right:auto;transform:translateX(-50%)}
+    .champ-dock{top:auto;bottom:12px;left:50%;right:auto;transform:translateX(-50%);width:min(420px,calc(100% - 24px))}
     .champ-suggest{top:auto;bottom:calc(100% + 8px)}
   }
 </style>
