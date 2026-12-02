@@ -408,7 +408,6 @@ function renderCategories(){
 function selectCategory(cat){
   state.cat = cat;
   state.comp = null;
-  newsSection.hidden = true;
   renderCategories();
   document.getElementById('listTitle').textContent = cat.name;
   document.getElementById('listSub').textContent = cat.comps.length ? cat.comps.length + ' đội hình' : 'đang chờ thêm đội hình';
@@ -449,7 +448,6 @@ function renderCompList(){
 
 function openDetail(comp){
   state.comp = comp;
-  newsSection.hidden = true;
   document.getElementById('detailTitle').textContent = comp.name;
   document.getElementById('detailSub').textContent = state.cat ? state.cat.name + ((comp.tier === 'S' || comp.tier === 'A') ? ' · Tier ' + comp.tier : '') : '';
   var img = document.getElementById('boardImg');
