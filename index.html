@@ -169,6 +169,9 @@
   .news-list{margin:0;padding-left:18px}
   .news-item{margin:6px 0;font-size:14px;line-height:1.5}
   .news-item::marker{color:var(--gold-strong)}
+  .news-sub{margin:4px 0 2px;padding-left:18px}
+  .news-sub li{margin:3px 0;font-size:14px;line-height:1.5}
+  .news-sub li::marker{color:var(--gold-strong)}
   .news-empty{margin:0;color:var(--muted);font-size:14px}
 
   footer{margin-top:26px;color:var(--muted2);font-size:12.5px;text-align:center}
@@ -284,7 +287,7 @@ function carryItemsHtml(comp){
    "Chưa có cập nhật nào."
    ============================================================ */
 /* BEGIN NEWS */
-var NEWS = {"date": "02/12/2026", "items": ["Ahri Biên Đạo lên lại tier S.", "Bard Jazz tụt xuống tier C.", "Cổ Phong tụt xuống tier B.", "Ahri Biên Đạo đổi đội hình: Garen thêm trang bị (Thú Tượng Thạch Giáp, Giáp Máu Warmog, Móng Vuốt Sterak).", "Ahri Biên Đạo đổi đội hình: Leona bỏ hết trang bị (Thú Tượng Thạch Giáp, Giáp Máu Warmog, Vương Miện Hộ Vệ).", "Ahri Biên Đạo đổi đội hình: Ahri đổi trang bị (Ngọn Giáo Shojin, Găng Bảo Thạch, Mũ Phù Thủy Rabadon → Bùa Xanh, Quyền Trượng Thiên Thần, Găng Bảo Thạch)."]};;
+var NEWS = {"date": "02/12/2026", "items": ["Ahri Biên Đạo lên lại tier S.", "Bard Jazz tụt xuống tier C.", "Cổ Phong tụt xuống tier B.", {"team": "Ahri Biên Đạo", "changes": ["Garen thêm trang bị (Thú Tượng Thạch Giáp, Giáp Máu Warmog, Móng Vuốt Sterak).", "Leona bỏ hết trang bị (Thú Tượng Thạch Giáp, Giáp Máu Warmog, Vương Miện Hộ Vệ).", "Ahri đổi trang bị (Ngọn Giáo Shojin, Găng Bảo Thạch, Mũ Phù Thủy Rabadon → Bùa Xanh, Quyền Trượng Thiên Thần, Găng Bảo Thạch)."]}]};;
 /* END NEWS */
 
 var CATEGORIES = [
@@ -386,10 +389,24 @@ function renderNews(){
   dateEl.textContent = NEWS.date;
   emptyEl.hidden = true;
   listEl.innerHTML = '';
-  items.forEach(function(text){
+  items.forEach(function(item){
     var li = document.createElement('li');
     li.className = 'news-item';
-    li.textContent = text;
+    if (typeof item === 'string'){
+      li.textContent = item;
+    } else if (item && item.team && item.changes){
+      var b = document.createElement('b');
+      b.textContent = item.team;
+      li.appendChild(b);
+      var sub = document.createElement('ul');
+      sub.className = 'news-sub';
+      item.changes.forEach(function(c){
+        var sli = document.createElement('li');
+        sli.textContent = c;
+        sub.appendChild(sli);
+      });
+      li.appendChild(sub);
+    }
     listEl.appendChild(li);
   });
 }
