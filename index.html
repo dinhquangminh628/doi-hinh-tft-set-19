@@ -268,7 +268,7 @@ function tierBadge(tier){
   if (tier === 'S' || tier === 'A'){
     return '<span class="tier-badge tier-' + tier.toLowerCase() + '" title="Tier ' + tier + ' trên coachingtft.vn" aria-label="Tier ' + tier + '">' + tier + '</span>';
   }
-  return '';
+  return '<span class="tier-badge" style="visibility:hidden" aria-hidden="true"></span>';
 }
 function carryItemsHtml(comp){
   if(!comp.carryItems || !comp.carryItems.length) return '';
