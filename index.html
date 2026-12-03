@@ -95,6 +95,7 @@
 
   .comp-list{display:grid;grid-template-columns:1fr;gap:10px}
   @media(min-width:640px){.comp-list{grid-template-columns:1fr 1fr}}
+  @media(min-width:640px){.comp-btn.comp-break{grid-column:1}}
   .comp-btn{text-align:left;background:var(--bg2);border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;align-items:center;gap:12px;color:var(--text);width:100%}
   .comp-btn:hover{border-color:var(--gold)}
   .comp-btn .thumb{width:44px;height:44px;flex:0 0 44px;border-radius:10px;background:var(--card2);border:1px solid var(--line-soft);display:grid;place-items:center;color:var(--muted);overflow:hidden}
@@ -509,10 +510,13 @@ function renderCompList(){
     tierNote.hidden = comps.length === 0;
     document.getElementById('tierUpdatedDate').textContent = TIER_UPDATED;
   }
-  comps.forEach(function(comp){
+  comps.forEach(function(comp, idx){
     var btn = document.createElement('button');
     btn.type = 'button';
-    btn.className = 'comp-btn';
+    /* Đội không còn S/A (B/C/D) bắt đầu hàng mới: ô trống cuối hàng S/A để trống, đội S/A mới sẽ lấp vào */
+    var isSA = comp.tier === 'S' || comp.tier === 'A';
+    var prevIsSA = idx > 0 && (comps[idx - 1].tier === 'S' || comps[idx - 1].tier === 'A');
+    btn.className = 'comp-btn' + ((!isSA && prevIsSA) ? ' comp-break' : '');
     var thumbSrc = comp.thumb || comp.image;
     var thumb = thumbSrc
       ? '<span class="thumb"><img src="' + thumbSrc + '" alt=""></span>'
