@@ -473,12 +473,13 @@ function renderCategories(){
     btn.className = 'cat' + (state.cat && state.cat.id === cat.id ? ' selected' : '');
     btn.style.setProperty('--accent', cat.accent);
     btn.setAttribute('role', 'listitem');
-    var countText = cat.comps.length ? cat.comps.length + ' đội hình' : 'Chưa có đội hình';
+    var saCount = cat.comps.filter(function(c){ return c.tier === 'S' || c.tier === 'A'; }).length;
+    var countText = saCount ? saCount + ' đội hình' : 'Chưa có đội hình';
     btn.innerHTML =
       '<span class="cat-icon">' + cat.icon + '</span>' +
       '<span class="cat-body">' +
         '<h3><span class="cat-name">' + cat.name + '</span>' + (cat.items ? '<span class="cat-items">' + cat.items.map(function(s){ return '<img src="' + s + '" alt="">'; }).join('') + '</span>' : '') + '</h3>' +
-        '<span class="cat-foot"><span class="count' + (cat.comps.length ? ' has' : '') + '">' + countText + '</span>' +
+        '<span class="cat-foot"><span class="count' + (saCount ? ' has' : '') + '">' + countText + '</span>' +
         '<span class="go">Xem đội hình <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span></span>' +
       '</span>';
     btn.addEventListener('click', function(){ selectCategory(cat); });
@@ -491,7 +492,8 @@ function selectCategory(cat){
   state.comp = null;
   renderCategories();
   document.getElementById('listTitle').textContent = cat.name;
-  document.getElementById('listSub').textContent = cat.comps.length ? cat.comps.length + ' đội hình' : 'đang chờ thêm đội hình';
+  var saCount = cat.comps.filter(function(c){ return c.tier === 'S' || c.tier === 'A'; }).length;
+  document.getElementById('listSub').textContent = saCount ? saCount + ' đội hình' : 'đang chờ thêm đội hình';
   renderCompList();
   detailPanel.hidden = true;
   listPanel.hidden = false;
