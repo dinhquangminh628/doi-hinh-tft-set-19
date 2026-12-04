@@ -173,6 +173,7 @@
   @media (prefers-color-scheme: light){.news-date{color:#7a5f22}}
   .news-list{margin:0;padding-left:18px}
   .news-item{margin:6px 0;font-size:14px;line-height:1.5}
+  .news-item.news-sep{margin-top:12px}
   .news-item::marker{color:var(--gold-strong)}
   .news-tier{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 5px;border-radius:6px;font-size:14px;font-weight:800;line-height:1;color:#241a00;vertical-align:middle}
   .news-tier-s{background:#ff4655}
@@ -348,7 +349,7 @@ function carryItemsHtml(comp){
    "Chưa có cập nhật nào."
    ============================================================ */
 /* BEGIN NEWS */
-var NEWS = {"date": "04/12/2026", "items": ["Hyperpop Reroll lên lại tier A.", "Olaf Anh Hùng xuống tier B.", "Cặp Đôi Hoàn Cảnh xuống tier B.", "Sett Anh Hùng Leona đổi trang bị (Giáp Máu Warmog, Giáp Tâm Linh → Vương Miện Hộ Vệ, Lời Thề Hộ Vệ).", "Đã thêm đội hình Renekton Anh Hùng tier A.", "Đã thêm đội hình Malzahar Phi Thường tier A.", "Malzahar Phi Thường xuống tier B.", {"team": "Ahri Biên Đạo", "changes": ["Cập nhật đội hình.", "Garen đổi trang bị (Giáp Máu Warmog → Móng Vuốt Sterak).", "Ahri đổi trang bị (Bùa Xanh, Quyền Trượng Thiên Thần → Kiếm Súng Hextech, Ngọn Giáo Shojin)."]}, "Beach Pop Graves đổi trang bị (Cung Xanh, Áo Choàng Bóng Tối → Chùy Phá Vệ, Móng Vuốt Sterak)."]};
+var NEWS = {"date": "04/12/2026", "items": ["Đã thêm đội hình Renekton Anh Hùng tier A.", "Đã thêm đội hình Malzahar Phi Thường tier A.", "Hyperpop Reroll lên lại tier A.", "Olaf Anh Hùng xuống tier B.", "Cặp Đôi Hoàn Cảnh xuống tier B.", "Malzahar Phi Thường xuống tier B.", "Sett Anh Hùng Leona đổi trang bị (Giáp Máu Warmog, Giáp Tâm Linh → Vương Miện Hộ Vệ, Lời Thề Hộ Vệ).", {"team": "Ahri Biên Đạo", "changes": ["Cập nhật đội hình.", "Garen đổi trang bị (Giáp Máu Warmog → Móng Vuốt Sterak).", "Ahri đổi trang bị (Bùa Xanh, Quyền Trượng Thiên Thần → Kiếm Súng Hextech, Ngọn Giáo Shojin)."]}, "Beach Pop Graves đổi trang bị (Cung Xanh, Áo Choàng Bóng Tối → Chùy Phá Vệ, Móng Vuốt Sterak)."]};
 /* END NEWS */
 
 var CATEGORIES = [
@@ -445,6 +446,18 @@ var toast = document.getElementById('toast');
 var toastTimer = null;
 var newsSection = document.getElementById('newsSection');
 
+/* Phân loại mục Tin tức để nhóm theo loại (mới → tier → đội hình → gỡ):
+   0 mới, 1 tier, 2 đội hình, 3 gỡ. Dùng cho khoảng cách nhóm trong renderNews. */
+function newsKind(item){
+  if (typeof item === 'string'){
+    if (item.indexOf('Đã thêm đội hình') === 0) return 0;
+    if (item.indexOf('Đã gỡ đội hình') === 0) return 3;
+    if (/tier\s+[SABCD]\b/.test(item)) return 1;
+    return 2;
+  }
+  return 2;
+}
+
 function renderNews(){
   var dateEl = document.getElementById('newsDate');
   var listEl = document.getElementById('newsList');
@@ -460,9 +473,10 @@ function renderNews(){
   dateEl.textContent = NEWS.date;
   emptyEl.hidden = true;
   listEl.innerHTML = '';
-  items.forEach(function(item){
+  items.forEach(function(item, idx){
     var li = document.createElement('li');
     li.className = 'news-item';
+    if (idx > 0 && newsKind(item) !== newsKind(items[idx - 1])) li.className += ' news-sep';
     if (typeof item === 'string'){
       var tm = /tier\s+([SABCD])\b/.exec(item);
       if (tm){
@@ -479,14 +493,21 @@ function renderNews(){
       var b = document.createElement('b');
       b.textContent = item.team;
       li.appendChild(b);
-      var sub = document.createElement('ul');
-      sub.className = 'news-sub';
-      item.changes.forEach(function(c){
-        var sli = document.createElement('li');
-        sli.textContent = c;
-        sub.appendChild(sli);
-      });
-      li.appendChild(sub);
+      var rest = item.changes;
+      if (rest.length && rest[0] === 'Cập nhật đội hình.'){
+        li.appendChild(document.createTextNode(' — Cập nhật đội hình.'));
+        rest = rest.slice(1);
+      }
+      if (rest.length){
+        var sub = document.createElement('ul');
+        sub.className = 'news-sub';
+        rest.forEach(function(c){
+          var sli = document.createElement('li');
+          sli.textContent = c;
+          sub.appendChild(sli);
+        });
+        li.appendChild(sub);
+      }
     }
     listEl.appendChild(li);
   });
