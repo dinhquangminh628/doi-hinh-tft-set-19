@@ -173,7 +173,7 @@
   @media (prefers-color-scheme: light){.news-date{color:#7a5f22}}
   .news-list{margin:0;padding-left:18px}
   .news-item{margin:6px 0;font-size:14px;line-height:1.5}
-  .news-item.news-sep{margin-top:12px}
+  .news-item.news-sep{margin-top:20px}
   .news-item::marker{color:var(--gold-strong)}
   .news-tier{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 5px;border-radius:6px;font-size:14px;font-weight:800;line-height:1;color:#241a00;vertical-align:middle}
   .news-tier-s{background:#ff4655}
@@ -349,7 +349,7 @@ function carryItemsHtml(comp){
    "Chưa có cập nhật nào."
    ============================================================ */
 /* BEGIN NEWS */
-var NEWS = {"date": "04/12/2026", "items": ["Đã thêm đội hình Renekton Anh Hùng tier A.", "Đã thêm đội hình Malzahar Phi Thường tier A.", "Hyperpop Reroll lên lại tier A.", "Olaf Anh Hùng xuống tier B.", "Cặp Đôi Hoàn Cảnh xuống tier B.", "Malzahar Phi Thường xuống tier B.", "Sett Anh Hùng Leona đổi trang bị (Giáp Máu Warmog, Giáp Tâm Linh → Vương Miện Hộ Vệ, Lời Thề Hộ Vệ).", {"team": "Ahri Biên Đạo", "changes": ["Cập nhật đội hình.", "Garen đổi trang bị (Giáp Máu Warmog → Móng Vuốt Sterak).", "Ahri đổi trang bị (Bùa Xanh, Quyền Trượng Thiên Thần → Kiếm Súng Hextech, Ngọn Giáo Shojin)."]}, "Beach Pop Graves đổi trang bị (Cung Xanh, Áo Choàng Bóng Tối → Chùy Phá Vệ, Móng Vuốt Sterak)."]};
+var NEWS = {"date": "04/12/2026", "items": ["Đã thêm đội hình Renekton Anh Hùng tier A.", "Đã thêm đội hình Malzahar Phi Thường tier A.", "Hyperpop Reroll lên lại tier A.", "Olaf Anh Hùng xuống tier B.", "Cặp Đôi Hoàn Cảnh xuống tier B.", "Malzahar Phi Thường xuống tier B.", {"team": "Sett Anh Hùng", "changes": ["Leona đổi trang bị (Giáp Máu Warmog, Giáp Tâm Linh → Vương Miện Hộ Vệ, Lời Thề Hộ Vệ)."]}, {"team": "Ahri Biên Đạo", "changes": ["Cập nhật đội hình.", "Garen đổi trang bị (Giáp Máu Warmog → Móng Vuốt Sterak).", "Ahri đổi trang bị (Bùa Xanh, Quyền Trượng Thiên Thần → Kiếm Súng Hextech, Ngọn Giáo Shojin)."]}, {"team": "Beach Pop", "changes": ["Graves đổi trang bị (Cung Xanh, Áo Choàng Bóng Tối → Chùy Phá Vệ, Móng Vuốt Sterak)."]}]};
 /* END NEWS */
 
 var CATEGORIES = [
@@ -490,14 +490,8 @@ function renderNews(){
         li.textContent = item;
       }
     } else if (item && item.team && item.changes){
-      var b = document.createElement('b');
-      b.textContent = item.team;
-      li.appendChild(b);
+      li.appendChild(document.createTextNode(item.team));
       var rest = item.changes;
-      if (rest.length && rest[0] === 'Cập nhật đội hình.'){
-        li.appendChild(document.createTextNode(' — Cập nhật đội hình.'));
-        rest = rest.slice(1);
-      }
       if (rest.length){
         var sub = document.createElement('ul');
         sub.className = 'news-sub';
