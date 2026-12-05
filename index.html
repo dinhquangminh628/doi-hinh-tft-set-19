@@ -201,6 +201,10 @@
   .champ-search input::placeholder{color:var(--muted2)}
   .champ-clear{flex:0 0 auto;display:none;align-items:center;justify-content:center;width:32px;height:32px;min-height:0;border:0;border-radius:50%;background:transparent;color:var(--muted);font-size:18px;line-height:1;padding:0}
   .champ-clear.show{display:flex}
+  .champ-link{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--card);border:1px solid var(--gold);border-radius:999px;box-shadow:var(--shadow);padding:9px 14px;color:var(--text);font:inherit;font-size:15px;text-decoration:none;text-align:center}
+  .champ-link:hover{border-color:var(--gold-strong);background:var(--card2)}
+  .champ-link:focus-visible{outline:2px solid var(--gold-strong);outline-offset:2px}
+  .champ-link>svg{flex:0 0 auto;color:var(--muted)}
   .champ-suggest{position:absolute;left:0;right:0;top:calc(100% + 8px);z-index:10;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);max-height:320px;overflow-y:auto}
   .champ-suggest[hidden]{display:none}
   .suggest-row{display:flex;align-items:center;gap:10px;width:100%;border:0;background:transparent;color:var(--text);padding:8px 12px;font-size:15px;text-align:left;min-height:0}
@@ -210,7 +214,7 @@
   .suggest-row .s-name b{color:var(--gold-strong)}
   .suggest-empty{padding:12px 14px;color:var(--muted);font-size:14px}
   @media (max-width:1671px){
-    body{padding-bottom:150px}
+    body{padding-bottom:190px}
     .champ-dock{top:auto;bottom:12px;left:50%;right:auto;transform:translateX(-50%);width:min(420px,calc(100% - 24px))}
     .champ-suggest{top:auto;bottom:calc(100% + 8px)}
   }
@@ -287,7 +291,7 @@
 </div>
 
 
-<!-- Tim kiem Do chuan — 2 thanh pill o goc duoi phai (tuong tren, tao tac duoi), khong nut Tim -->
+<!-- Tim kiem Do chuan — 2 thanh pill o goc duoi phai (tuong tren, tao tac duoi), khong nut Tim + nut Tra doi hinh Smeech -->
 <div class="champ-dock" id="champDock">
   <div class="champ-field">
     <div class="champ-suggest" id="champSuggest" hidden></div>
@@ -305,6 +309,7 @@
       <button class="champ-clear" id="artClear" type="button" aria-label="Xóa">×</button>
     </div>
   </div>
+  <a class="champ-link" href="https://coachingtft.vn/tim-doi-hinh-smeech" target="_blank" rel="noopener">Tra đội hình Smeech<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a>
 </div>
 
 <script>
