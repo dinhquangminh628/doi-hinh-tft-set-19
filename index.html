@@ -336,7 +336,7 @@ function tierRank(tier){
   return (tier && TIER_RANK.hasOwnProperty(tier)) ? TIER_RANK[tier] : 99;
 }
 function fastBadge(comp){
-  if(comp.style === 'Up cấp' && (comp.level === 8 || comp.level === 9)){
+  if(comp.style === 'Up cấp' && (comp.level === 8 || comp.level === 9 || comp.level === 10)){
     return '<span class="fb" title="Đội hình Up cấp ' + comp.level + '" aria-label="Fast ' + comp.level + '"><span class="f">FAST</span><span class="n">' + comp.level + '</span></span>';
   }
   return '';
