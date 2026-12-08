@@ -116,11 +116,13 @@
   .tier-badge.tier-c{background:#7d8590;color:#fff}
   .tier-badge.tier-none{background:var(--card2);color:var(--muted2);border:1px dashed var(--line);font-size:15px}
   /* REROLL PILOT 08/12/2026 — hop nhom tier (vien mau tier + dai trai chu to, theo hinh coachingtft).
+     B va C tach rieng thanh 2 hop (Dinh chot 08/12: tach rieng cho de).
      Chi dung cho lua chon Reroll; mo rong toan trang = bo dieu kien 'reroll' trong renderCompList. */
   .tier-box{display:flex;border:2px solid;border-radius:12px;overflow:hidden;margin:0 0 14px;background:var(--card)}
   .tier-box.tier-s{border-color:#ff4655}
   .tier-box.tier-a{border-color:#f5c542}
-  .tier-box.tier-bc{border-color:var(--line)}
+  .tier-box.tier-b{border-color:#2ec4b6}
+  .tier-box.tier-c{border-color:#7d8590}
   #compList .tier-box{grid-column:1 / -1}
   .tier-strip{flex:0 0 84px;display:flex;flex-direction:column;gap:8px}
   .tier-strip .sl{flex:1 1 0;display:grid;place-items:center;font-size:42px;font-weight:800;line-height:1}
@@ -609,8 +611,8 @@ function renderCompList(){
 }
 
 /* REROLL PILOT 08/12/2026 — ve 1 lua chon theo hop nhom tier (dai trai chu to, theo hinh coachingtft):
-   hop S (dai S), hop A (dai A), hop BC chung (dai B tren + C duoi, chia theo so hang desktop).
-   Khong badge tier rieng tung doi. Tier D/unknown (neu co) xep cuoi hop BC — viec go doi D
+   hop S (dai S), hop A (dai A), hop B (dai B), hop C (dai C) — B va C tach rieng (Dinh chot 08/12).
+   Khong badge tier rieng tung doi. Tier D/unknown (neu co) xep cuoi hop C — viec go doi D
    khoi trang la luat cron rieng, chua lam o day. */
 function renderTierBoxes(comps){
   var groups = { S: [], A: [], B: [], C: [], other: [] };
@@ -629,22 +631,20 @@ function renderTierBoxes(comps){
     groups.A.forEach(function(comp){ box.list.appendChild(tierBoxCompBtn(comp, false)); });
     compList.appendChild(box.el);
   }
-  var bc = groups.B.concat(groups.C, groups.other);
-  if (bc.length){
-    var bRows = Math.ceil(groups.B.length / 2);
-    var cRows = Math.ceil((groups.C.length + groups.other.length) / 2);
-    var segs = [];
-    if (groups.B.length) segs.push(['B', 'tier-b', bRows]);
-    if (groups.C.length || groups.other.length) segs.push(['C', 'tier-c', cRows]);
-    box = tierBox('tier-bc', segs);
+  if (groups.B.length){
+    box = tierBox('tier-b', [['B', 'tier-b', 1]]);
     groups.B.forEach(function(comp){ box.list.appendChild(tierBoxCompBtn(comp, false)); });
-    groups.C.forEach(function(comp, i){ box.list.appendChild(tierBoxCompBtn(comp, i === 0 && groups.B.length > 0)); });
-    groups.other.forEach(function(comp, i){ box.list.appendChild(tierBoxCompBtn(comp, i === 0 && (groups.B.length > 0 || groups.C.length > 0))); });
+    compList.appendChild(box.el);
+  }
+  if (groups.C.length || groups.other.length){
+    box = tierBox('tier-c', [['C', 'tier-c', 1]]);
+    groups.C.forEach(function(comp){ box.list.appendChild(tierBoxCompBtn(comp, false)); });
+    groups.other.forEach(function(comp, i){ box.list.appendChild(tierBoxCompBtn(comp, i === 0 && groups.C.length > 0)); });
     compList.appendChild(box.el);
   }
 }
 
-/* Tao 1 hop tier: khung vien mau tier + dai trai chua cac chu tier (moi chu 1 doan, chia theo ti le hang desktop). */
+/* Tao 1 hop tier: khung vien mau tier + dai trai chua 1 chu tier to. */
 function tierBox(boxClass, segs){
   var el = document.createElement('div');
   el.className = 'tier-box ' + boxClass;
