@@ -109,15 +109,8 @@
   .fb .n{font-weight:800;font-size:15px}
   @media (prefers-color-scheme: light){.comp-btn .fb{color:#7a5f22;border-color:#8a6d2f}}
   .comp-btn .chev{color:var(--muted2);flex:0 0 auto}
-  .tier-badge{flex:0 0 auto;width:44px;height:44px;border-radius:9px;display:grid;place-items:center;font-size:21px;font-weight:800;line-height:1;letter-spacing:0}
-  .tier-badge.tier-s{background:#ff4655;color:#fff}
-  .tier-badge.tier-a{background:#f5c542;color:#241a00}
-  .tier-badge.tier-b{background:#2ec4b6;color:#04211d}
-  .tier-badge.tier-c{background:#7d8590;color:#fff}
-  .tier-badge.tier-none{background:var(--card2);color:var(--muted2);border:1px dashed var(--line);font-size:15px}
-  /* REROLL PILOT 08/12/2026 — hop nhom tier (vien mau tier + dai trai chu to, theo hinh coachingtft).
-     B va C tach rieng thanh 2 hop (Dinh chot 08/12: tach rieng cho de).
-     Chi dung cho lua chon Reroll; mo rong toan trang = bo dieu kien 'reroll' trong renderCompList. */
+  /* Hop nhom tier 08/12/2026 — vien mau tier + dai trai chu to, theo hinh coachingtft.
+     Moi tier 1 hop rieng (S, A, B, C); B va C tach rieng (Dinh chot 08/12: tach rieng cho de). */
   .tier-box{display:flex;border:2px solid;border-radius:12px;overflow:hidden;margin:0 0 14px;background:var(--card)}
   .tier-box.tier-s{border-color:#ff4655}
   .tier-box.tier-a{border-color:#f5c542}
@@ -344,14 +337,6 @@ var TIER_UPDATED = "08/12/2026";
 var TIER_RANK = { S: 0, A: 1, B: 2, C: 3, D: 4 };
 function tierRank(tier){
   return (tier && TIER_RANK.hasOwnProperty(tier)) ? TIER_RANK[tier] : 99;
-}
-/* Chi hien badge cho tier S va A. Doi tut xuong B tro xuong thi KHONG hien badge
-   (doi van o lai trang, xep duoi cac doi S/A) — khi len lai S/A thi badge hien lai. */
-function tierBadge(tier){
-  if (tier === 'S' || tier === 'A'){
-    return '<span class="tier-badge tier-' + tier.toLowerCase() + '" title="Tier ' + tier + ' trên coachingtft.vn" aria-label="Tier ' + tier + '">' + tier + '</span>';
-  }
-  return '<span class="tier-badge" style="visibility:hidden" aria-hidden="true"></span>';
 }
 function fastBadge(comp){
   if(comp.style === 'Up cấp' && (comp.level === 8 || comp.level === 9)){
@@ -583,34 +568,11 @@ function renderCompList(){
     tierNote.hidden = comps.length === 0;
     document.getElementById('tierUpdatedDate').textContent = TIER_UPDATED;
   }
-  /* REROLL PILOT 08/12/2026 — chi lua chon Reroll ve theo hop nhom tier (dai trai chu to);
-     cac lua chon khac giu nguyen duong cu ben duoi. Mo rong toan trang = bo dieu kien nay. */
-  if (state.cat && state.cat.id === 'reroll'){
-    renderTierBoxes(comps);
-    return;
-  }
-  comps.forEach(function(comp, idx){
-    var btn = document.createElement('button');
-    btn.type = 'button';
-    /* Đội không còn S/A (B/C/D) bắt đầu hàng mới: ô trống cuối hàng S/A để trống, đội S/A mới sẽ lấp vào */
-    var isSA = comp.tier === 'S' || comp.tier === 'A';
-    var prevIsSA = idx > 0 && (comps[idx - 1].tier === 'S' || comps[idx - 1].tier === 'A');
-    btn.className = 'comp-btn' + ((!isSA && prevIsSA) ? ' comp-break' : '');
-    var thumbSrc = comp.thumb || comp.image;
-    var thumb = thumbSrc
-      ? '<span class="thumb"><img src="' + thumbSrc + '" alt=""></span>'
-      : '<span class="thumb"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3Z"/></svg></span>';
-    btn.innerHTML = thumb + '<span class="comp-main"><b>' + comp.name + '</b></span>' +
-      fastBadge(comp) +
-      carryItemsHtml(comp) +
-      tierBadge(comp.tier) +
-      '<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>';
-    btn.addEventListener('click', function(){ openDetail(comp); });
-    compList.appendChild(btn);
-  });
+  /* Ve theo hop nhom tier (dai trai chu to) cho moi lua chon — Dinh chot 08/12/2026. */
+  renderTierBoxes(comps);
 }
 
-/* REROLL PILOT 08/12/2026 — ve 1 lua chon theo hop nhom tier (dai trai chu to, theo hinh coachingtft):
+/* Ve 1 lua chon theo hop nhom tier (dai trai chu to, theo hinh coachingtft):
    hop S (dai S), hop A (dai A), hop B (dai B), hop C (dai C) — B va C tach rieng (Dinh chot 08/12).
    Khong badge tier rieng tung doi. Tier D/unknown (neu co) xep cuoi hop C — viec go doi D
    khoi trang la luat cron rieng, chua lam o day. */
