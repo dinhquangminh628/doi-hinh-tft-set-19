@@ -254,7 +254,6 @@
 .dt-teamlist .tier-box .comp-list::-webkit-scrollbar-thumb{background:var(--muted2);border-radius:4px}
 .dt-teamlist .tier-box .comp-list::-webkit-scrollbar-track{background:transparent}
 .dt-teamlist .dt-team-btn{min-height:64px}
-.dt-more-hint{font-size:12.5px;color:var(--muted);text-align:center;font-weight:600;margin:-4px 0 10px}
   .dt-teamlist .tier-strip{flex-basis:52px}
   .dt-teamlist .tier-strip .sl{font-size:30px}
   .dt-teamlist .comp-list{grid-template-columns:1fr}
@@ -1063,12 +1062,6 @@ function dtRenderTeamList(){
     var box = tierBox('tier-' + t.toLowerCase(), [[t, 'tier-' + t.toLowerCase(), 1]]);
     groups[t].forEach(function(c){ box.list.appendChild(dtTeamBtn(c)); });
     listEl.appendChild(box.el);
-    if(groups[t].length > 3){
-      var hint = document.createElement('div');
-      hint.className = 'dt-more-hint';
-      hint.textContent = '▼ Còn ' + (groups[t].length - 3) + ' đội — kéo xuống để xem';
-      listEl.appendChild(hint);
-    }
   });
   listEl.querySelectorAll('.comp-list').forEach(function(list){
     if(list.scrollHeight > list.clientHeight + 1){ list.classList.add('has-scroll'); }
