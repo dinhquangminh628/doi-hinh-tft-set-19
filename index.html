@@ -29,6 +29,7 @@
       --btn:#8a6d2f; --btn-text:#ffffff;
       --shadow:0 10px 24px rgba(20,24,60,.08);
     }
+    button.tab-btn.active{background:#fff;color:#141830;border-color:#141830;box-shadow:0 2px 12px rgba(20,24,60,.22);font-weight:900}
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
@@ -230,7 +231,7 @@
   /* ===== Tab Datatft / CoachingTFT (big update 10/12/2026) ===== */
   .tab-bar{display:flex;gap:10px;margin:2px 0 18px}
   .tab-btn{border:1.5px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:10px 22px;font-weight:800;font-size:15px;min-height:46px}
-  .tab-btn.active{background:#17130a;color:#fff;border-color:#17130a}
+  .tab-btn.active{background:var(--text);color:var(--bg);border-color:var(--text)}
   #coachingView[hidden],#datatftView[hidden]{display:none}
   body.dt-active .wrap{max-width:1600px}
   /* Datatft: cot trai + vung phai */
