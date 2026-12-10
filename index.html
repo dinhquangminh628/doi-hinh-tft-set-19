@@ -29,7 +29,6 @@
       --btn:#8a6d2f; --btn-text:#ffffff;
       --shadow:0 10px 24px rgba(20,24,60,.08);
     }
-    button.tab-btn.active{background:#fff;color:#141830;border-color:#141830;box-shadow:0 2px 12px rgba(20,24,60,.22);font-weight:900}
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
@@ -231,7 +230,7 @@
   /* ===== Tab Datatft / CoachingTFT (big update 10/12/2026) ===== */
   .tab-bar{display:flex;gap:10px;margin:2px 0 18px}
   .tab-btn{border:1.5px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:10px 22px;font-weight:800;font-size:15px;min-height:46px}
-  .tab-btn.active{background:var(--text);color:var(--bg);border-color:var(--text)}
+  .tab-btn.active{background:#17130a;color:#fff;border-color:#17130a}
   #coachingView[hidden],#datatftView[hidden]{display:none}
   body.dt-active .wrap{max-width:1600px}
   /* Datatft: cot trai + vung phai */
@@ -276,8 +275,8 @@
   .dt-btn-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
   .dt-seg-group{display:flex;border:1.5px solid var(--line);border-radius:11px;overflow:hidden;background:var(--card)}
   .dt-seg{border:0;background:transparent;color:var(--text);padding:10px 18px;font-weight:700;font-size:14.5px;min-height:46px}
-  .dt-seg.active{background:#fff;color:#141830;box-shadow:inset 0 0 0 2px #141830;font-weight:800}
-  .dt-dark-btn{background:#fff;color:#141830;border:1.5px solid #141830;border-radius:11px;padding:10px 18px;font-weight:800;font-size:14.5px;min-height:46px;display:inline-flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 2px 12px rgba(20,24,60,.22)}
+  .dt-seg.active{background:var(--text);color:var(--bg)}
+  .dt-dark-btn{background:var(--text);color:var(--bg);border:1.5px solid var(--text);border-radius:11px;padding:10px 18px;font-weight:800;font-size:14.5px;min-height:46px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
   .dt-dark-btn:active{transform:scale(.98)}
   .dt-dark-btn.copied{background:var(--ok);border-color:var(--ok);color:#fff}
   .dt-items-menu{position:relative}
